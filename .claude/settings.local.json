@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Skill(sp.constitution)",
+      "Skill(sp.specify)",
+      "Bash(powershell -Command \".specify/scripts/powershell/create-new-feature.ps1\" -Json \"$ARGUMENTS\" -Number 1 -ShortName \"in-memory-todo\" \"Phase I – In-Memory Python Console Todo App\")",
+      "Bash(powershell -Command \".specify/scripts/powershell/create-new-feature.ps1\" -Json -Number 1 -ShortName \"in-memory-todo\" \"Phase I – In-Memory Python Console Todo App\")",
+      "Bash(powershell -Command \".specify/scripts/powershell/setup-plan.ps1\" -Json)",
+      "Bash(powershell -Command \".specify/scripts/powershell/update-agent-context.ps1\" -AgentType claude)",
+      "Bash(powershell -Command \".specify/scripts/powershell/check-prerequisites.ps1\" -Json)",
+      "Bash(mkdir -p src/todo_app/models src/todo_app/services src/todo_app/cli tests/unit tests/integration)",
+      "Bash(touch src/todo_app/__init__.py src/todo_app/models/__init__.py src/todo_app/services/__init__.py src/todo_app/cli/__init__.py)",
+      "Bash(python -m pytest tests/ -v)",
+      "Bash(python -c \"\nfrom src.todo_app.main import main\nimport sys\nfrom io import StringIO\n\n# Test basic functionality\nprint\\(''Testing basic functionality...''\\)\n\n# Create an instance of the app to test individual methods\nfrom src.todo_app.cli.console_app import ConsoleApp\napp = ConsoleApp\\(\\)\n\n# Test adding a task\napp.handle_add\\(''Test task''\\)\ntasks = app.service.get_all_tasks\\(\\)\nprint\\(f''Added task: {len\\(tasks\\) == 1 and tasks[0].description == \"\"Test task\"\"}''\\)\n\n# Test viewing tasks\nimport sys\nfrom io import StringIO\noriginal_stdout = sys.stdout\ncaptured_output = StringIO\\(\\)\nsys.stdout = captured_output\ntry:\n    app.handle_view\\(\\)\nfinally:\n    sys.stdout = original_stdout\n\noutput = captured_output.getvalue\\(\\)\nprint\\(f''View shows task: {\"\"Test task\"\" in output}''\\)\n\n# Test updating task\ncaptured_output = StringIO\\(\\)\nsys.stdout = captured_output\ntry:\n    app.handle_update\\(''1 \"\"Updated task\"\"''\\)\nfinally:\n    sys.stdout = original_stdout\n\noutput = captured_output.getvalue\\(\\)\nprint\\(f''Update successful: {\"\"updated successfully\"\" in output.lower\\(\\)}''\\)\n\n# Test completing task\ncaptured_output = StringIO\\(\\)\nsys.stdout = captured_output\ntry:\n    app.handle_complete\\(''1''\\)\nfinally:\n    sys.stdout = original_stdout\n\noutput = captured_output.getvalue\\(\\)\nprint\\(f''Complete successful: {\"\"marked as completed\"\" in output.lower\\(\\)}''\\)\n\n# Test deleting task\ncaptured_output = StringIO\\(\\)\nsys.stdout = captured_output\ntry:\n    app.handle_delete\\(''1''\\)\nfinally:\n    sys.stdout = original_stdout\n\noutput = captured_output.getvalue\\(\\)\nprint\\(f''Delete successful: {\"\"deleted successfully\"\" in output.lower\\(\\)}''\\)\n\nprint\\(''All basic functionality tests passed!''\\)\n\")",
+      "Bash(python -m src.todo_app.main)"
+    ]
+  }
+}
